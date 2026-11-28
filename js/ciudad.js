@@ -8,6 +8,8 @@ import {
   renderAvisoViaje,
 } from "./secciones.js";
 
+const UMBRAL_VISIBLE = 0.1;
+
 function obtenerCiudad() {
   const id = new URLSearchParams(location.search).get("id");
   return ciudades.find((ciudad) => ciudad.id === id);
@@ -34,6 +36,26 @@ function renderSecciones(ciudad) {
   renderTransporte(seccion("transporte"), ciudad);
 }
 
+function animarSecciones() {
+  const main = document.querySelector("main");
+  const observador = new IntersectionObserver(
+    (entradas) => {
+      entradas.forEach((entrada) => {
+        if (entrada.isIntersecting) {
+          entrada.target.classList.add("visible");
+          observador.unobserve(entrada.target);
+        }
+      });
+    },
+    { threshold: UMBRAL_VISIBLE },
+  );
+
+  main.classList.add("con-aparicion");
+  main
+    .querySelectorAll("section")
+    .forEach((seccion) => observador.observe(seccion));
+}
+
 function init() {
   const ciudad = obtenerCiudad();
 
@@ -45,6 +67,7 @@ function init() {
   renderCabecera(ciudad);
   renderAvisoViaje(document.querySelector("#aviso-viaje"), ciudad.aviso_viaje);
   renderSecciones(ciudad);
+  animarSecciones();
 }
 
 init();
