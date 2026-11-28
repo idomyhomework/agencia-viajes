@@ -19,6 +19,12 @@ function crearLista(elementos) {
   lista.append(...elementos);
   return lista;
 }
+function crearRejilla(elementos) {
+  const rejilla = crear("div");
+  rejilla.className = "rejilla";
+  rejilla.append(...elementos);
+  return rejilla;
+}
 
 export function renderFotos(seccion, ciudad) {
   const figuras = ciudad.fotos.map((foto, indice) => {
@@ -30,7 +36,10 @@ export function renderFotos(seccion, ciudad) {
     figura.append(imagen, crear("figcaption", foto.titulo));
     return figura;
   });
-  seccion.append(...figuras);
+  const galeria = crear("div");
+  galeria.className = "galeria";
+  galeria.append(...figuras);
+  seccion.append(galeria);
 }
 
 function datosGenerales(info) {
@@ -56,13 +65,16 @@ function datosGenerales(info) {
   return datos;
 }
 
+export function renderDatosRapidos(lista, info) {
+  for (const [etiqueta, valor] of datosGenerales(info)) {
+    const dato = crear("div");
+    dato.append(crear("dt", etiqueta), crear("dd", valor));
+    lista.append(dato);
+  }
+}
+
 export function renderInformacionGeneral(seccion, ciudad) {
   const info = ciudad.informacion_general;
-
-  const tabla = crear("dl");
-  for (const [etiqueta, valor] of datosGenerales(info)) {
-    tabla.append(crear("dt", etiqueta), crear("dd", valor));
-  }
 
   const enlaces = info.enlaces.map((url) => {
     const elemento = crear("li");
@@ -72,7 +84,6 @@ export function renderInformacionGeneral(seccion, ciudad) {
 
   seccion.append(
     crear("p", info.descripcion),
-    tabla,
     crear("h3", "Enlaces oficiales"),
     crearLista(enlaces),
   );
@@ -88,25 +99,23 @@ export function renderTarjetas(seccion, elementos) {
     );
     return tarjeta;
   });
-  seccion.append(...tarjetas);
+  seccion.append(crearRejilla(tarjetas));
 }
 
 export function renderHoteles(seccion, hoteles) {
   const tarjetas = hoteles.map((hotel) => {
     const tarjeta = crear("article");
+    const precio = crear(
+      "p",
+      `${hotel.precio_noche_por_persona_eur_aprox} € por persona y noche`,
+    );
+    precio.className = "precio";
     const detalle = crear("p", `Tarifa: ${hotel.fechas_de_la_tarifa} · `);
     detalle.append(crearEnlace(hotel.fuente, "Fuente"));
-    tarjeta.append(
-      crear("h3", hotel.nombre),
-      crear(
-        "p",
-        `${hotel.precio_noche_por_persona_eur_aprox} € por persona y noche`,
-      ),
-      detalle,
-    );
+    tarjeta.append(crear("h3", hotel.nombre), precio, detalle);
     return tarjeta;
   });
-  seccion.append(...tarjetas);
+  seccion.append(crearRejilla(tarjetas));
 }
 
 export function renderTransporte(seccion, ciudad) {

@@ -8,12 +8,24 @@
     <link rel="stylesheet" href="css/estilos.css">
 </head>
 
-<body>
-    <header>
-        <a href="index.html">← Volver a la portada</a>
-        <h1 id="ciudad-nombre"></h1>
-        <p id="ciudad-pais"></p>
+<body class="pagina-ciudad">
+    <header class="cabecera">
+        <a href="index.html" class="logo">
+            <img src="img/logo.png" alt="Agencia de viajes IES Joan Coromines">
+        </a>
+        <nav>
+            <a href="index.html#slider">Destinos</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
     </header>
+    <div class="hero">
+        <img id="ciudad-fondo" class="hero-fondo" alt="">
+        <div class="hero-texto">
+            <h1 id="ciudad-nombre"></h1>
+            <p id="ciudad-pais"></p>
+        </div>
+        <dl id="datos-rapidos" class="datos-rapidos"></dl>
+    </div>
     <aside id="aviso-viaje" class="aviso" role="note" hidden></aside>
     <main>
         <section id="fotos">

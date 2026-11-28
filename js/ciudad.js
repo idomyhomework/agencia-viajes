@@ -6,6 +6,7 @@ import {
   renderHoteles,
   renderTransporte,
   renderAvisoViaje,
+  renderDatosRapidos,
 } from "./secciones.js";
 
 const UMBRAL_VISIBLE = 0.1;
@@ -19,8 +20,12 @@ function renderCabecera(ciudad) {
   document.title = `${ciudad.nombre} · Agencia de viajes IES Joan Coromines`;
   document.querySelector("#ciudad-nombre").textContent = ciudad.nombre;
   document.querySelector("#ciudad-pais").textContent = ciudad.pais;
+  document.querySelector("#ciudad-fondo").src = `img/${ciudad.id}/fondo.jpg`;
+  renderDatosRapidos(
+    document.querySelector("#datos-rapidos"),
+    ciudad.informacion_general,
+  );
 }
-
 function renderNoEncontrada() {
   document.querySelector("#ciudad-nombre").textContent = "Ciudad no encontrada";
   document.querySelector("main").hidden = true;
