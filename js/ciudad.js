@@ -5,6 +5,7 @@ import {
   renderTarjetas,
   renderHoteles,
   renderTransporte,
+  renderAvisoViaje,
 } from "./secciones.js";
 
 function obtenerCiudad() {
@@ -42,6 +43,7 @@ function init() {
   }
 
   renderCabecera(ciudad);
+  renderAvisoViaje(document.querySelector("#aviso-viaje"), ciudad.aviso_viaje);
   renderSecciones(ciudad);
 }
 

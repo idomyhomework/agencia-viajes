@@ -113,3 +113,18 @@ export function renderTransporte(seccion, ciudad) {
   renderTarjetas(seccion, ciudad.transporte_urbano);
   seccion.append(crear("p", ciudad.nota_transporte));
 }
+
+export function renderAvisoViaje(banner, aviso) {
+  if (aviso === undefined) {
+    return;
+  }
+  const parrafo = crear("p");
+  parrafo.append(
+    crear("strong", "Aviso de viaje: "),
+    aviso.texto,
+    " ",
+    crearEnlace(aviso.fuente, "Fuente oficial"),
+  );
+  banner.append(parrafo);
+  banner.hidden = false;
+}
