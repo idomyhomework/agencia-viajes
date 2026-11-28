@@ -8,9 +8,31 @@
     <link rel="stylesheet" href="css/estilos.css">
 </head>
 
-<body>
-    <h1>Capitales de Europa</h1>
-    <ul id="lista-ciudades"></ul>
+<body class="portada">
+    <header class="cabecera">
+        <a href="index.html" class="logo">
+            <img src="img/logo.png" alt="Agencia de viajes IES Joan Coromines">
+        </a>
+        <nav>
+            <a href="#slider">Destinos</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="slider" class="slider">
+            <div id="fondos" class="fondos"></div>
+
+            <div class="diapositiva">
+                <h1 id="nombre-ciudad"></h1>
+                <p id="descripcion-ciudad"></p>
+                <a id="explorar" class="boton">Explorar</a>
+            </div>
+
+            <div id="tarjetas" class="tarjetas"></div>
+            <div id="puntos" class="puntos"></div>
+        </section>
+    </main>
 
     <script type="module" src="js/portada.js"></script>
 </body>

@@ -1,4 +1,4 @@
-function crear(etiqueta, texto) {
+export function crear(etiqueta, texto) {
   const elemento = document.createElement(etiqueta);
   if (texto !== undefined) {
     elemento.textContent = texto;
