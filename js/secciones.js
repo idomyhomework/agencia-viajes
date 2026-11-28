@@ -1,0 +1,115 @@
+function crear(etiqueta, texto) {
+  const elemento = document.createElement(etiqueta);
+  if (texto !== undefined) {
+    elemento.textContent = texto;
+  }
+  return elemento;
+}
+
+function crearEnlace(url, texto) {
+  const enlace = crear("a", texto);
+  enlace.href = url;
+  enlace.target = "_blank";
+  enlace.rel = "noopener";
+  return enlace;
+}
+
+function crearLista(elementos) {
+  const lista = crear("ul");
+  lista.append(...elementos);
+  return lista;
+}
+
+export function renderFotos(seccion, ciudad) {
+  const figuras = ciudad.fotos.map((foto, indice) => {
+    const figura = crear("figure");
+    const imagen = crear("img");
+    imagen.src = `img/${ciudad.id}/${indice + 1}.jpg`;
+    imagen.alt = foto.titulo;
+    imagen.loading = "lazy";
+    figura.append(imagen, crear("figcaption", foto.titulo));
+    return figura;
+  });
+  seccion.append(...figuras);
+}
+
+function datosGenerales(info) {
+  const poblacion = `${info.poblacion.valor.toLocaleString("es-ES")} habitantes (${info.poblacion.año})`;
+  const datos = [
+    ["Población", poblacion],
+    ["Idioma", info.idioma],
+    ["Moneda", info.moneda],
+    ["Huso horario", info.huso_horario],
+  ];
+  if (info.superficie_km2 !== undefined) {
+    datos.push([
+      "Superficie",
+      `${info.superficie_km2.toLocaleString("es-ES")} km²`,
+    ]);
+  }
+  if (info.fundacion !== undefined) {
+    datos.push(["Fundación", String(info.fundacion)]);
+  }
+  if (info.primera_mencion !== undefined) {
+    datos.push(["Primera mención", String(info.primera_mencion)]);
+  }
+  return datos;
+}
+
+export function renderInformacionGeneral(seccion, ciudad) {
+  const info = ciudad.informacion_general;
+
+  const tabla = crear("dl");
+  for (const [etiqueta, valor] of datosGenerales(info)) {
+    tabla.append(crear("dt", etiqueta), crear("dd", valor));
+  }
+
+  const enlaces = info.enlaces.map((url) => {
+    const elemento = crear("li");
+    elemento.append(crearEnlace(url, url));
+    return elemento;
+  });
+
+  seccion.append(
+    crear("p", info.descripcion),
+    tabla,
+    crear("h3", "Enlaces oficiales"),
+    crearLista(enlaces),
+  );
+}
+
+export function renderTarjetas(seccion, elementos) {
+  const tarjetas = elementos.map((elemento) => {
+    const tarjeta = crear("article");
+    tarjeta.append(
+      crear("h3", elemento.nombre),
+      crear("p", elemento.descripcion),
+      crearEnlace(elemento.enlace, "Más información"),
+    );
+    return tarjeta;
+  });
+  seccion.append(...tarjetas);
+}
+
+export function renderHoteles(seccion, hoteles) {
+  const tarjetas = hoteles.map((hotel) => {
+    const tarjeta = crear("article");
+    const detalle = crear("p", `Tarifa: ${hotel.fechas_de_la_tarifa} · `);
+    detalle.append(crearEnlace(hotel.fuente, "Fuente"));
+    tarjeta.append(
+      crear("h3", hotel.nombre),
+      crear(
+        "p",
+        `${hotel.precio_noche_por_persona_eur_aprox} € por persona y noche`,
+      ),
+      detalle,
+    );
+    return tarjeta;
+  });
+  seccion.append(...tarjetas);
+}
+
+export function renderTransporte(seccion, ciudad) {
+  renderTarjetas(seccion, ciudad.transporte_urbano);
+  seccion.append(crear("p", ciudad.nota_transporte));
+}
