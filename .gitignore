@@ -1,0 +1,14 @@
+# Ficheros de bloqueo de LibreOffice
+.~lock.*#
+
+# Sistema operativo
+Thumbs.db
+desktop.ini
+
+# carpetas proyecto
+.scratch
+/docs 
+
+
+# claude.md
+CLAUDE.md
