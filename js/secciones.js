@@ -94,9 +94,23 @@ export function renderInformacionGeneral(seccion, ciudad) {
   );
 }
 
-export function renderTarjetas(seccion, elementos) {
-  const tarjetas = elementos.map((elemento) => {
+function crearFotoTarjeta(credito) {
+  const figura = crear("figure");
+  figura.className = "tarjeta-foto";
+  const imagen = crear("img");
+  imagen.src = credito.archivo;
+  imagen.alt = credito.titulo;
+  imagen.loading = "lazy";
+  figura.append(imagen, crear("figcaption", `Foto: ${credito.autor}`));
+  return figura;
+}
+
+export function renderTarjetas(seccion, elementos, fotos = []) {
+  const tarjetas = elementos.map((elemento, indice) => {
     const tarjeta = crear("article");
+    if (fotos[indice]) {
+      tarjeta.append(crearFotoTarjeta(fotos[indice]));
+    }
     tarjeta.append(
       crear("h3", elemento.nombre),
       crear("p", elemento.descripcion),
@@ -123,8 +137,8 @@ export function renderHoteles(seccion, hoteles) {
   seccion.append(crearRejilla(tarjetas));
 }
 
-export function renderTransporte(seccion, ciudad) {
-  renderTarjetas(seccion, ciudad.transporte_urbano);
+export function renderTransporte(seccion, ciudad, fotos) {
+  renderTarjetas(seccion, ciudad.transporte_urbano, fotos);
   seccion.append(crear("p", ciudad.nota_transporte));
 }
 

@@ -1,5 +1,6 @@
 import { ciudades } from "../datos/capitales.js";
 import { creditos } from "../datos/creditos.js";
+import { creditosTarjetas } from "../datos/creditos-tarjetas.js";
 import { crear, crearEnlace } from "./secciones.js";
 import { renderPie } from "./pie.js";
 
@@ -13,12 +14,24 @@ function crearFila(foto) {
   return fila;
 }
 
-function crearSeccionCiudad(ciudad) {
-  const seccion = crear("section");
+function crearGrupo(titulo, fotos) {
   const lista = crear("ol");
   lista.className = "lista-creditos";
-  lista.append(...creditos[ciudad.id].map(crearFila));
-  seccion.append(crear("h2", ciudad.nombre), lista);
+  lista.append(...fotos.filter(Boolean).map(crearFila));
+  const grupo = crear("div");
+  grupo.append(crear("h3", titulo), lista);
+  return grupo;
+}
+
+function crearSeccionCiudad(ciudad) {
+  const seccion = crear("section");
+  const tarjetas = creditosTarjetas[ciudad.id];
+  seccion.append(
+    crear("h2", ciudad.nombre),
+    crearGrupo("Galería", creditos[ciudad.id]),
+    crearGrupo("Platos típicos", tarjetas.platos),
+    crearGrupo("Transporte urbano", tarjetas.transporte),
+  );
   return seccion;
 }
 

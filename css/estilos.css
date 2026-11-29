@@ -414,6 +414,31 @@ h3 {
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
 }
 
+.tarjeta-foto {
+    margin: -1.5rem -1.5rem 1.25rem;
+    border-radius: 1rem 1rem 0 0;
+    overflow: hidden;
+}
+
+.tarjeta-foto img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.tarjeta-foto figcaption {
+    padding: 0.4rem 1.5rem 0;
+    font-size: 0.75rem;
+    color: #777;
+}
+
+
+.pagina-creditos section h3 {
+    margin: 1.5rem 0 0.75rem;
+    font-size: 1.5rem;
+}
+
 .rejilla h3 {
     margin: 0 0 0.75rem;
     font-size: 1.5rem;

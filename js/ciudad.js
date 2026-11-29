@@ -1,4 +1,5 @@
 import { ciudades } from "../datos/capitales.js";
+import { creditosTarjetas } from "../datos/creditos-tarjetas.js";
 import {
   renderFotos,
   renderInformacionGeneral,
@@ -34,12 +35,13 @@ function renderNoEncontrada() {
 
 function renderSecciones(ciudad) {
   const seccion = (id) => document.querySelector(`#${id}`);
+  const fotos = creditosTarjetas[ciudad.id];
   renderFotos(seccion("fotos"), ciudad);
   renderInformacionGeneral(seccion("informacion-general"), ciudad);
-  renderTarjetas(seccion("platos"), ciudad.platos_tipicos);
+  renderTarjetas(seccion("platos"), ciudad.platos_tipicos, fotos.platos);
   renderHoteles(seccion("hoteles"), ciudad.hoteles);
   renderTarjetas(seccion("actividades"), ciudad.actividades);
-  renderTransporte(seccion("transporte"), ciudad);
+  renderTransporte(seccion("transporte"), ciudad, fotos.transporte);
 }
 
 function animarSecciones() {
