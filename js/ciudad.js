@@ -8,6 +8,7 @@ import {
   renderAvisoViaje,
   renderDatosRapidos,
 } from "./secciones.js";
+import { renderPie } from "./pie.js";
 
 const UMBRAL_VISIBLE = 0.1;
 
@@ -62,6 +63,7 @@ function animarSecciones() {
 }
 
 function init() {
+  renderPie();
   const ciudad = obtenerCiudad();
 
   if (!ciudad) {

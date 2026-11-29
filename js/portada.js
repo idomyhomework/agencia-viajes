@@ -1,5 +1,6 @@
 import { ciudades } from "../datos/capitales.js";
 import { crear } from "./secciones.js";
+import { renderPie } from "./pie.js";
 
 const TARJETAS_VISIBLES = 3;
 const UMBRAL_SWIPE = 50;
@@ -101,6 +102,7 @@ function alTerminarToque(evento) {
 fondos.append(...ciudades.map(crearFondo));
 puntos.append(...ciudades.map(crearPunto));
 mostrar(0);
+renderPie();
 
 document.addEventListener("keydown", alPulsarTecla);
 slider.addEventListener("touchstart", alEmpezarToque, { passive: true });

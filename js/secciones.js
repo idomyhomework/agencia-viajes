@@ -1,3 +1,5 @@
+import { creditos } from "../datos/creditos.js";
+
 export function crear(etiqueta, texto) {
   const elemento = document.createElement(etiqueta);
   if (texto !== undefined) {
@@ -6,7 +8,7 @@ export function crear(etiqueta, texto) {
   return elemento;
 }
 
-function crearEnlace(url, texto) {
+export function crearEnlace(url, texto) {
   const enlace = crear("a", texto);
   enlace.href = url;
   enlace.target = "_blank";
@@ -33,7 +35,10 @@ export function renderFotos(seccion, ciudad) {
     imagen.src = `img/${ciudad.id}/${indice + 1}.jpg`;
     imagen.alt = foto.titulo;
     imagen.loading = "lazy";
-    figura.append(imagen, crear("figcaption", foto.titulo));
+    const pie = crear("figcaption", foto.titulo);
+    const autoria = crear("small", `Foto: ${creditos[ciudad.id][indice].autor}`);
+    pie.append(autoria);
+    figura.append(imagen, pie);
     return figura;
   });
   const galeria = crear("div");
@@ -123,17 +128,29 @@ export function renderTransporte(seccion, ciudad) {
   seccion.append(crear("p", ciudad.nota_transporte));
 }
 
+const ICONO_ADVERTENCIA = `
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d="M12 2.5 1.5 21h21L12 2.5Z" fill="currentColor"/>
+    <path d="M12 9v5.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="12" cy="17.6" r="1.4" fill="#fff"/>
+  </svg>`;
+
 export function renderAvisoViaje(banner, aviso) {
   if (aviso === undefined) {
     return;
   }
-  const parrafo = crear("p");
-  parrafo.append(
-    crear("strong", "Aviso de viaje: "),
-    aviso.texto,
-    " ",
-    crearEnlace(aviso.fuente, "Fuente oficial"),
-  );
-  banner.append(parrafo);
+  const icono = crear("span");
+  icono.className = "aviso-icono";
+  icono.innerHTML = ICONO_ADVERTENCIA;
+
+  const contenido = crear("div");
+  contenido.className = "aviso-contenido";
+  const titulo = crear("strong", "Aviso de viaje");
+  titulo.className = "aviso-titulo";
+  const enlace = crearEnlace(aviso.fuente, "Fuente oficial →");
+  enlace.className = "aviso-enlace";
+  contenido.append(titulo, crear("p", aviso.texto), enlace);
+
+  banner.append(icono, contenido);
   banner.hidden = false;
 }
